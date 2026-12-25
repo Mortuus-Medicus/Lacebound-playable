@@ -83,7 +83,7 @@
     open: every touch button and the top bar hide; the card's
     own tap targets, gallery arrows and swipe remain. */
  body.panel-bag #btnNova,body.panel-bag #btnFlask,body.panel-bag #btnAttack,
- body.panel-bag #btnParry,body.panel-bag #btnDodge,body.panel-bag #btnJump,
+ body.panel-bag #btnParry,body.panel-bag #btnDodge,body.panel-bag #btnJump,body.panel-bag #btnPerception,
  body.panel-bag #dpad,body.panel-bag #topbar,body.panel-bag #keys,
  body.panel-bag #hint{display:none!important}
  body.panel-photo .layout-item,body.panel-photo #topbar,
@@ -134,7 +134,7 @@
  body.panel-start:not(.panel-modal) #btnInteract{display:flex!important}
  body.panel-start #btnNova,body.panel-start #btnFlask,body.panel-start #btnAttack,
  body.panel-start #btnParry,body.panel-start #btnDodge,body.panel-start #btnJump,
- body.panel-start #btnBag,body.panel-start #miraVerbs{display:none!important}
+ body.panel-start #btnBag,body.panel-start #btnPerception,body.panel-start #miraVerbs{display:none!important}
  body.panel-bag #btnInteract,body.panel-bag #btnBag{display:flex!important}
  /* v109: in-game settings (lectern) is modal, but Interact
     stays as its one touch verb so she can always close it. */
@@ -192,6 +192,7 @@
   <button id="btnAttack" class="layout-item" data-layout="attack" data-code="KeyJ">Attack</button>
   <button id="btnInteract" class="layout-item" data-layout="interact" data-code="KeyE" type="button">Interact</button>
   <button id="btnJump" class="layout-item" data-layout="jump" data-code="Space">Jump</button>
+  <button id="btnPerception" class="layout-item" data-layout="perception" data-code="KeyP" type="button">Perceive / Tend</button>
  </div>
  <div id="miraVerbs" role="group" aria-label="Mira's counter: sell or salvage the selected piece">
   <button id="btnSell" data-code="KeyV" type="button">Sell to Mira</button>
@@ -530,7 +531,8 @@ const TOUCH_ITEMS={
  interact:{label:'Interact',w:96,h:42,color:'#46195f',font:13},
  nova:{label:'Nova',w:70,h:38,color:'#46195f',font:13},
  flask:{label:'Flask',w:70,h:38,color:'#46195f',font:13},
- bag:{label:'Bag',w:70,h:38,color:'#46195f',font:13}};
+ bag:{label:'Bag',w:70,h:38,color:'#46195f',font:13},
+ perception:{label:'Perceive / Tend',w:110,h:38,color:'#2d78aa',font:13}};
 // Preset positions are anchor + pixel centre-offset (scaled by
 // --fit), so spacing holds at any viewport width; fractions would
 // crush the utility row on narrow landscape phones.
@@ -538,15 +540,18 @@ const TOUCH_PRESETS={
  'dead-cells':{dpad:['left','bottom',88,88],jump:['right','bottom',100,45],
   attack:['right','bottom',152,100],parry:['right','bottom',100,152],
   dodge:['right','bottom',42,100],interact:['right','bottom',60,218],
-  nova:['right','top',198,64],flask:['right','top',122,64],bag:['right','top',46,64]},
+  nova:['right','top',198,64],flask:['right','top',122,64],bag:['right','top',46,64],
+  perception:['right','top',160,108]},
  'classic':{dpad:['left','bottom',88,88],jump:['right','bottom',100,45],
   attack:['right','bottom',152,100],parry:['right','bottom',100,152],
   interact:['right','bottom',42,100],dodge:['right','bottom',60,218],
-  nova:['right','top',198,64],flask:['right','top',122,64],bag:['right','top',46,64]},
+  nova:['right','top',198,64],flask:['right','top',122,64],bag:['right','top',46,64],
+  perception:['right','top',160,108]},
  'compact':{dpad:['left','bottom',88,88],jump:['right','bottom',97,43],
   attack:['right','bottom',146,97],parry:['right','bottom',97,146],
   dodge:['right','bottom',39,97],interact:['right','bottom',56,199],
-  nova:['left','top',50,73],flask:['left','top',134,73],bag:['left','top',218,73]}};
+  nova:['left','top',50,73],flask:['left','top',134,73],bag:['left','top',218,73],
+  perception:['left','top',302,73]}};
 function defaultTouchLayout(preset){
  const pos=TOUCH_PRESETS[preset]||TOUCH_PRESETS['dead-cells'];
  const items={};
@@ -588,7 +593,8 @@ function touchItemEl(id){return document.querySelector('[data-layout="'+id+'"]')
 const PORTRAIT_OFFSETS={dpad:['left','bottom',76,92],jump:['right','bottom',86,52],
  attack:['right','bottom',140,104],parry:['right','bottom',86,156],
  dodge:['right','bottom',34,104],interact:['right','bottom',62,222],
- nova:['left','top',52,108],flask:['left','top',132,108],bag:['right','top',46,108]};
+ nova:['left','top',52,108],flask:['left','top',132,108],bag:['right','top',46,108],
+ perception:['right','top',150,108]};
 function safeInsets(){
  const cs=getComputedStyle(document.documentElement);
  const px=n=>parseFloat(cs.getPropertyValue(n))||0;
